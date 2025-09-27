@@ -1,0 +1,72 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    use_sim_time: true
+
+joint_state_broadcaster:
+  type: joint_state_broadcaster/JointStateBroadcaster
+
+mecanum_velocity_controller:
+  type: mecanum_drive_controller/MecanumDriveController
+  ros__parameters:
+    left_front_wheel_name: "base_to_wheel1"
+    right_front_wheel_name: "base_to_wheel3" 
+    left_rear_wheel_name: "base_to_wheel2"
+    right_rear_wheel_name: "base_to_wheel4"
+
+    wheel_separation_x: 0.26  
+    wheel_separation_y: 0.20 
+    wheel_radius: 0.06
+
+    
+    left_front_wheel.pid: {p: 100.0, i: 0.0, d: 1.0}
+    right_front_wheel.pid: {p: 100.0, i: 0.0, d: 1.0}
+    left_rear_wheel.pid: {p: 100.0, i: 0.0, d: 1.0}
+    right_rear_wheel.pid: {p: 100.0, i: 0.0, d: 1.0}
+
+    linear.x.max_velocity: 0.5
+    linear.y.max_velocity: 0.3
+    angular.z.max_velocity: 2.0
+    linear.x.min_velocity: -0.5
+    linear.y.min_velocity: -0.3
+    angular.z.min_velocity: -2.0
+
+    linear.x.max_acceleration: 3.0
+    linear.y.max_acceleration: 2.0
+    angular.z.max_acceleration: 4.0
+
+    publish_rate: 50.0
+    odom_frame_id: "odom"
+    base_frame_id: "base_footprint"
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.03]
+
+    open_loop: false
+    enable_odom_tf: true
+
+    cmd_vel_timeout: 0.5
+    use_stamped_vel: true
+
+wheel1_velocity_controller:
+  type: velocity_controllers/JointVelocityController
+  ros__parameters:
+    joint: "base_to_wheel1"
+    pid: {p: 100.0, i: 0.0, d: 1.0}
+
+wheel2_velocity_controller:
+  type: velocity_controllers/JointVelocityController
+  ros__parameters:
+    joint: "base_to_wheel2"
+    pid: {p: 100.0, i: 0.0, d: 1.0}
+
+wheel3_velocity_controller:
+  type: velocity_controllers/JointVelocityController
+  ros__parameters:
+    joint: "base_to_wheel3"
+    pid: {p: 100.0, i: 0.0, d: 1.0}
+
+wheel4_velocity_controller:
+  type: velocity_controllers/JointVelocityController
+  ros__parameters:
+    joint: "base_to_wheel4"
+    pid: {p: 100.0, i: 0.0, d: 1.0}
